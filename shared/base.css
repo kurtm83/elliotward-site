@@ -46,6 +46,14 @@ html {
   scroll-padding-top: 5rem; /* anchored sections clear the sticky header */
 }
 
+/* Below ~480px the brand and nav wrap onto two rows, making the sticky
+   header ~107px tall; anchor jumps need more clearance there. */
+@media (max-width: 480px) {
+  html {
+    scroll-padding-top: 7rem;
+  }
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -373,32 +381,140 @@ main > .section,
 }
 
 /* --------------------------------------------------------------------------
-   9 · About
+   9 · About — the SPHERES exhibition photo runs full-bleed as the section
+   backdrop; the copy sits in its own surface card overlapping the lower edge,
+   so the photograph never competes with the text. Scroll-driven reveal is
+   decorative, gated, and leaves the final state as the static default.
    -------------------------------------------------------------------------- */
-.about-body {
-  display: grid;
-  grid-template-columns: minmax(10rem, 16rem) 1fr;
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
-}
-
-@media (max-width: 640px) {
-  .about-body {
-    grid-template-columns: 1fr;
-  }
-}
-
-.about-photo {
+.section.about {
   inline-size: 100%;
-  block-size: auto;
-  border-radius: var(--radius);
+  max-inline-size: none;
+  margin-inline: 0;
+  padding-block: 0;
+}
+
+.about-media {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 16 / 9;
+  max-block-size: min(88svh, 60rem);
+  background: var(--surface);
+}
+
+.about-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+/* Only displayed when the scroll-driven reveal below is active. */
+.about-veil {
+  display: none;
+}
+
+.about-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  inline-size: min(75rem, 100% - 2.5rem);
+  margin-inline: auto;
+  margin-block-start: clamp(-4.5rem, -6vw, -2rem);
+  padding-block-end: clamp(3rem, 8vw, 6rem);
+}
+
+.about-panel {
+  inline-size: min(100%, 52rem);
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background: var(--surface);
   border: var(--frame-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-panel .section-title {
+  margin: 0 0 .75rem;
 }
 
 .about-text {
   margin: 0;
   font-size: 1.08rem;
   max-inline-size: 46rem;
+}
+
+/* Narrow screens: a 16:9 band gets too shallow to read, so give the photo a
+   taller frame and bias the crop toward Elliot and the three paintings. */
+@media (max-width: 640px) {
+  .about-media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .about-img {
+    object-position: 26% 32%;
+  }
+
+  .about-inner {
+    margin-block-start: -1.5rem;
+    padding-block-end: clamp(2.5rem, 8vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes about-photo-in {
+      from {
+        transform: scale(1.12) translateY(-2%);
+      }
+    }
+
+    @keyframes about-veil-out {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes about-card-in {
+      from {
+        opacity: 0;
+        translate: 0 14px;
+      }
+    }
+
+    .about-media {
+      view-timeline: --about-media block;
+    }
+
+    /* Settles from a slight zoom as the band scrolls into view. */
+    .about-img {
+      animation: about-photo-in linear both;
+      animation-timeline: --about-media;
+      animation-range: entry 0% entry 90%;
+    }
+
+    /* A page-coloured veil lifts as the band enters, revealing the photo. */
+    .about-veil {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: var(--bg);
+      pointer-events: none;
+      animation: about-veil-out linear both;
+      animation-timeline: --about-media;
+      animation-range: entry 0% entry 55%;
+    }
+
+    .about-panel {
+      animation: about-card-in linear backwards;
+      animation-timeline: view();
+      /* Finishes while the top of the card is still near the bottom edge, so
+         an anchor jump to #about never lands on a half-faded paragraph. */
+      animation-range: entry 0% entry 55%;
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
