@@ -1,0 +1,655 @@
+/* ==========================================================================
+   base.css — single shared layout + behavior stylesheet
+   Project: Elliot Ward portfolio (projects/elliotward-site)
+   Canonical spec: ROOT\CONTRACT.md ("Variant HTML skeleton" + "CSS contract").
+   Themes (themes/vN.css) override ONLY the custom properties in :root below.
+   No palette values are hardcoded anywhere outside the :root defaults.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · Design tokens — v1 "Gallery White" defaults; themes override these only
+   -------------------------------------------------------------------------- */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --ink: #1c1c1c;
+  --muted: #55554f;
+  --accent: #2b46c8;
+  --accent-ink: #ffffff;
+  --line: #e3e2dc;
+  --header-bg: rgba(250, 250, 248, .92);
+  --error: #b3261e;
+  --backdrop: rgba(20, 20, 20, .82);
+
+  --font-display: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-caption: var(--font-body);
+
+  --radius: 4px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, .08);
+  --frame-border: 1px solid var(--line);
+  --letter-head: 0em;
+  --transform-head: none;
+}
+
+/* --------------------------------------------------------------------------
+   2 · Base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scroll-padding-top: 5rem; /* anchored sections clear the sticky header */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-inline-size: 100%;
+}
+
+/* Type scale (rem) */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  letter-spacing: var(--letter-head);
+  text-transform: var(--transform-head);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.collection-title {
+  font-size: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   3 · Layout shell — content constrained to ~75rem, centered
+   -------------------------------------------------------------------------- */
+.header-inner,
+main > .section,
+.hero {
+  inline-size: min(75rem, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.hero {
+  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 4vw, 3rem);
+}
+
+/* --------------------------------------------------------------------------
+   4 · Sticky header + primary nav (scrollspy hooks)
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  padding-block: .65rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-mark {
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.site-nav {
+  display: flex;
+  gap: .25rem;
+  flex-wrap: wrap;
+  scroll-target-group: auto;
+}
+
+.nav-link {
+  padding: .55rem .8rem;
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--ink);
+}
+
+/* Scrollspy active state. :is() is mandatory: where :target-current is
+   unknown the rule must not drop — the JS-set .target-current class then
+   still styles the link. Cue is weight + underline, not color alone. */
+.nav-link:is(:target-current,.target-current) {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .35em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   5 · Hero + collection cards
+   -------------------------------------------------------------------------- */
+.hero-title {
+  margin: 0;
+}
+
+.hero-sub {
+  margin: .4rem 0 2rem;
+  color: var(--muted);
+  font-size: 1.15rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.collection-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.collection-card {
+  display: block;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--surface);
+  border: var(--frame-border);
+  border-radius: var(--radius);
+  overflow: clip;
+  box-shadow: var(--shadow);
+}
+
+/* Real width/height attributes on the <img> drive the ratio — no forced
+   aspect-ratio (covers are wide already). */
+.cc-img {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: cover;
+}
+
+.cc-title {
+  display: block;
+  padding: .8rem .9rem 0;
+  font-family: var(--font-display);
+  font-weight: 650;
+}
+
+.cc-count {
+  display: block;
+  padding: .1rem .9rem .9rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-family: var(--font-caption);
+}
+
+@media (hover: hover) {
+  .collection-card {
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .collection-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6 · Filter bar (revealed by site.js; [hidden] keeps it gone without JS)
+   -------------------------------------------------------------------------- */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-block: 0 2rem;
+}
+
+.filter-bar[hidden] {
+  display: none;
+}
+
+.filter-btn {
+  font: inherit;
+  padding: .5rem 1rem;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 999px);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* Distinct by color AND weight/border */
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 650;
+}
+
+/* --------------------------------------------------------------------------
+   7 · Collections + masonry gallery (multi-column; no grid masonry)
+   -------------------------------------------------------------------------- */
+.collection {
+  margin-block-end: 3rem;
+}
+
+.collection[hidden] {
+  display: none;
+}
+
+.collection-head {
+  max-inline-size: 46rem;
+  margin-block-end: 1.75rem;
+}
+
+.collection-title {
+  margin: 0;
+}
+
+.collection-count {
+  margin: .15rem 0 .6rem;
+  color: var(--muted);
+  font-size: .85rem;
+  font-family: var(--font-caption);
+}
+
+.collection-intro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+.art-grid {
+  columns: 3 16rem;
+  column-gap: 1rem;
+}
+
+.art-card {
+  break-inside: avoid;
+  margin: 0 0 1rem;
+  background: var(--surface);
+  border: var(--frame-border);
+  border-radius: var(--radius);
+  overflow: clip;
+  box-shadow: var(--shadow);
+}
+
+.art-open {
+  display: block;
+}
+
+.art-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.art-title {
+  padding: .55rem .75rem;
+  font-size: .85rem;
+  font-family: var(--font-caption);
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .art-card {
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+
+  .art-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(0, 0, 0, .13);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8 · Scroll-driven reveal — decorative only, no JS fallback.
+   Gating order is exact: reduced-motion → support → keyframes.
+   Default state is fully visible; timeline/range AFTER the shorthand.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes art-in {
+      from {
+        opacity: 0;
+        translate: 0 12px;
+      }
+    }
+
+    .art-card {
+      animation: art-in auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9 · About
+   -------------------------------------------------------------------------- */
+.about-body {
+  display: grid;
+  grid-template-columns: minmax(10rem, 16rem) 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+@media (max-width: 640px) {
+  .about-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-photo {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius);
+  border: var(--frame-border);
+}
+
+.about-text {
+  margin: 0;
+  font-size: 1.08rem;
+  max-inline-size: 46rem;
+}
+
+/* --------------------------------------------------------------------------
+   10 · Contact / form
+   -------------------------------------------------------------------------- */
+.contact-note {
+  color: var(--muted);
+  margin-block: 0 1.5rem;
+}
+
+.contact-form {
+  max-inline-size: 34rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .25rem;
+  margin-block-end: 1.25rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+/* Contract: input, textarea, button share inherited type; the max() keeps
+   iOS from zooming the page when a control is focused. */
+input,
+textarea,
+button {
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+input,
+textarea {
+  inline-size: 100%;
+  padding: .7rem .8rem;
+  min-block-size: 3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+textarea {
+  resize: vertical;
+  min-block-size: 8rem;
+}
+
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--error);
+}
+
+.error-msg {
+  display: none;
+  color: var(--error);
+  font-size: .88rem;
+}
+
+:is(input, textarea):user-invalid ~ .error-msg {
+  display: block;
+}
+
+.req {
+  color: var(--error);
+}
+
+.send-btn {
+  font: inherit;
+  font-weight: 650;
+  padding: .7rem 2.2rem;
+  min-block-size: 3rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .send-btn:hover {
+    filter: brightness(1.08);
+  }
+}
+
+.form-status {
+  margin-block: 1rem 0;
+  font-weight: 600;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-preview-note {
+  margin-block: .6rem 0;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+/* --------------------------------------------------------------------------
+   11 · Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  border-block-start: 1px solid var(--line);
+}
+
+.site-footer p {
+  inline-size: min(75rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* --------------------------------------------------------------------------
+   12 · Lightbox — native <dialog>; NO display set here, ever, and no
+   body/html overflow hacks: the modal scroll lock lives on dialog:modal and
+   dialog::backdrop.
+   -------------------------------------------------------------------------- */
+.lightbox {
+  padding: 0;
+  border: var(--frame-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  max-inline-size: min(96vw, 90rem);
+  max-block-size: 92dvh;
+  inline-size: fit-content;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: var(--backdrop);
+}
+
+.lb-stage {
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+.lb-img {
+  display: block;
+  /* Definite width so the fit-content dialog sizes to the viewer, not to a
+     shrunken intrinsic contribution; contain letterboxes inside the matte
+     when the 74dvh height cap binds (portraits). */
+  inline-size: min(90vw, 84rem);
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 74dvh;
+  object-fit: contain;
+}
+
+.lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem .9rem;
+  border-block-start: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.lb-caption {
+  margin: 0;
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.lb-title {
+  font-weight: 650;
+}
+
+.lb-meta {
+  color: var(--muted);
+  font-size: .85rem;
+  font-family: var(--font-caption);
+}
+
+.lb-controls {
+  display: flex;
+  gap: .4rem;
+}
+
+.lb-btn {
+  font: inherit;
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .lb-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13 · Utilities + a11y
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -4rem;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: .6rem 1rem;
+  border-radius: var(--radius);
+  transition: inset-block-start .15s ease;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}

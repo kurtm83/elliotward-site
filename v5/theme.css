@@ -1,0 +1,40 @@
+/* v5 "Editorial" — printed art magazine: pure white, black ink, hairline
+   rules, square corners, zero shadows, mono captions, tracked uppercase.
+   base.css owns ALL layout; this file overrides custom props and adds
+   finish-level touches only (color/background/border/shadow/radius/fonts/
+   letter-spacing/text-transform/text-decoration). */
+
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --ink: #111111;
+  --muted: #4a4a4a;
+  --accent: #111111;
+  --accent-ink: #ffffff;
+  --line: #111111;
+  --header-bg: rgba(255,255,255,.94);
+  --font-display: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-caption: ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;
+  --radius: 0px;
+  --shadow: none;
+  --frame-border: 1px solid #111111;
+  --letter-head: 0.09em;
+  --transform-head: uppercase;
+  --backdrop: rgba(17,17,17,.9);
+}
+
+/* Finish touches */
+.hero-title{font-weight:800;letter-spacing:0.06em;text-transform:uppercase;}
+/* Strong rule under the kicker — border only, no layout. */
+.hero-sub{color:var(--ink);font-weight:600;border-block-end:2px solid var(--ink);text-decoration:none;}
+.filter-btn{border-radius:0;}
+.filter-btn[aria-pressed="true"]{background:#111111;color:#ffffff;}
+.send-btn{border:1px solid #111111;}
+.brand-name{text-transform:uppercase;letter-spacing:0.12em;}
+.brand-mark{border-radius:0;}
+.art-title{color:var(--ink);}
+.cc-title{text-transform:uppercase;letter-spacing:0.05em;font-weight:700;}
+.nav-link{text-transform:uppercase;letter-spacing:0.06em;font-size:.85rem;}
+/* Hard offset print-style shadow on hover. */
+@media(hover:hover){.art-card:hover{box-shadow:4px 4px 0 0 #111111;}}

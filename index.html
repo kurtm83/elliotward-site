@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elliot Ward — Choose a design</title>
+<meta name="description" content="Five design previews of the rebuilt Elliot Ward portfolio — same paintings, five palettes. Pick one to open.">
+<style>
+  body { margin: 0; background: #fbfaf7; color: #1c1c1c; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.5; }
+  main, footer { max-width: 60rem; margin-inline: auto; padding: 1.5rem 1.25rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 .5rem; }
+  .lead { margin: 0 0 1.5rem; max-width: 46rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .pick { display: flex; flex-direction: column; gap: .6rem; padding: 1.25rem; border: 1px solid #d9d7d0; border-radius: 6px; color: inherit; text-decoration: none; }
+  .pick h2 { font-size: 1.05rem; margin: 0; }
+  .pick p { margin: 0; font-size: .95rem; }
+  .chips { display: flex; gap: .4rem; }
+  .chip { width: 1.5rem; height: 1.5rem; border: 1px solid rgba(0,0,0,.3); }
+  .pick small { font-size: .8rem; color: #55554f; }
+  .pick:focus-visible { outline: 2px solid #2b46c8; outline-offset: 2px; }
+  @media (hover: hover) {
+    .pick { transition: transform .15s ease; }
+    .pick:hover { transform: translateY(-2px); }
+  }
+  footer p { margin: 0; font-size: .85rem; color: #55554f; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Elliot Ward</h1>
+  <p class="lead">Five design previews of the rebuilt portfolio — same paintings, five palettes. Pick one to open.</p>
+  <div class="grid">
+    <a class="pick" href="v1/index.html">
+      <h2>Gallery White</h2>
+      <p>Near-white walls, ink type, ultramarine accent.</p>
+      <span class="chips" aria-hidden="true"><span class="chip" style="background-color:#fafaf8"></span><span class="chip" style="background-color:#1c1c1c"></span><span class="chip" style="background-color:#2b46c8"></span></span>
+      <small>50 abstract · 22 landscapes · 13 portraits</small>
+    </a>
+    <a class="pick" href="v2/index.html">
+      <h2>Warm Paper</h2>
+      <p>Cream paper, sepia ink, terracotta accent, serif headings.</p>
+      <span class="chips" aria-hidden="true"><span class="chip" style="background-color:#f7f2e8"></span><span class="chip" style="background-color:#2b2620"></span><span class="chip" style="background-color:#a34a24"></span></span>
+      <small>50 abstract · 22 landscapes · 13 portraits</small>
+    </a>
+    <a class="pick" href="v3/index.html">
+      <h2>Evening</h2>
+      <p>Charcoal dark mode, warm white type, muted gold.</p>
+      <span class="chips" aria-hidden="true"><span class="chip" style="background-color:#17181b"></span><span class="chip" style="background-color:#ece9e2"></span><span class="chip" style="background-color:#c9a35c"></span></span>
+      <small>50 abstract · 22 landscapes · 13 portraits</small>
+    </a>
+    <a class="pick" href="v4/index.html">
+      <h2>Sage Studio</h2>
+      <p>Pale sage, garden-green ink, moss accent.</p>
+      <span class="chips" aria-hidden="true"><span class="chip" style="background-color:#eef0e9"></span><span class="chip" style="background-color:#26301f"></span><span class="chip" style="background-color:#47603f"></span></span>
+      <small>50 abstract · 22 landscapes · 13 portraits</small>
+    </a>
+    <a class="pick" href="v5/index.html">
+      <h2>Editorial</h2>
+      <p>White/black magazine style, hairlines, mono captions.</p>
+      <span class="chips" aria-hidden="true"><span class="chip" style="background-color:#ffffff"></span><span class="chip" style="background-color:#111111"></span><span class="chip" style="background-color:#4a4a4a"></span></span>
+      <small>50 abstract · 22 landscapes · 13 portraits</small>
+    </a>
+  </div>
+</main>
+<footer>
+  <p>Design preview for approval — not published. © 2026 Elliot Ward</p>
+</footer>
+</body>
+</html>

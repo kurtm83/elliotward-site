@@ -1,0 +1,62 @@
+/* ==========================================================================
+   v4 — "Sage Studio"
+   A plant-filled painter's studio: pale sage walls, deep garden-green ink,
+   moss accent, softly rounded frames. Calm and organic, fresh but understated.
+
+   Finish layer only: custom properties + color/type/finish touches.
+   ALL layout lives in shared/base.css — nothing here may touch
+   display/position/padding/margin/width/height/columns/grid/animation.
+   ========================================================================== */
+
+:root {
+  /* palette — sage walls, garden ink, moss accent */
+  --bg: #eef0e9;
+  --surface: #f7f8f3;
+  --ink: #26301f;
+  --muted: #57614c;
+  --accent: #47603f;
+  --accent-ink: #ffffff;
+  --line: #d8ddcd;
+  --header-bg: rgba(238, 240, 233, .92);
+
+  /* type — humanist sans; serif italics reserved for collection intros */
+  --font-display: "Gill Sans", "Gill Sans MT", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-caption: var(--font-body);
+
+  /* finish — softly rounded, airy, understated */
+  --radius: 8px;
+  --shadow: 0 1px 4px rgba(38, 48, 31, .08);
+  --frame-border: 1px solid var(--line);
+  --letter-head: 0.02em;
+  --transform-head: none;
+  --backdrop: rgba(28, 34, 24, .85);
+}
+
+/* --- finish touches ------------------------------------------------------ */
+
+.hero-title {
+  font-weight: 600;
+}
+
+.hero-sub {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.collection-intro {
+  font-family: "Iowan Old Style", Palatino, Charter, Georgia, serif;
+  font-style: italic;
+}
+
+/* square-ish studio mark */
+.brand-mark {
+  border-radius: 8px;
+}
+
+/* slightly deeper card shadow on hover-capable pointers */
+@media (hover: hover) {
+  .art-card:hover {
+    box-shadow: 0 6px 18px rgba(38, 48, 31, .14);
+  }
+}
